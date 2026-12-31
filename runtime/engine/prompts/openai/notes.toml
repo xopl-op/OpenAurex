@@ -1,0 +1,10 @@
+﻿# Situational sentences. Keys fixed; "" sends nothing; {name} substituted.
+think = "先想清整条路，把现在能做的都写出来；后续计划用 take_note 简短记下。"
+long = "从用户上次说话到现在，你已动手 {answers} 次，过了 {minutes} 分钟。"
+only_looking = "最近 {answers} 次回答都没有动鼠标键盘。"
+waiting = "已等屏幕 {seconds} 秒。"
+review = "标注已画好，这张截图上看得到；有不对的就改，都对就 done。这一次只能画和写。"
+clicked = "用户自己动了手，看看做到哪一步：有下一步接着标，对不上的挪、没用的擦；都合适 wait for=step，办完收好标注 done。鼠标在用户手里，这一次只能画和写。"
+lost = "标注下画面变了：对不上的挪或重标，没用的擦；都合适 wait for=step。这一次只能画和写。"
+tidy = "没人说新的话。只看留在屏幕上的字：用户看过且用不着的擦掉，还有用的留着；都要留就 wait for=user。"
+watched = "没人说新的话。屏幕观察助手觉得可能该做下一步；不是则：有事进行 wait for=screen，否则 done。"

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAurex Island</title>
+  <link rel="stylesheet" href="island.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="aurexGrad" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0" stop-color="#4d9bff"/>
+        <stop offset="0.38" stop-color="#8b7dff"/>
+        <stop offset="0.7" stop-color="#ef6aa5"/>
+        <stop offset="1" stop-color="#ffb36b"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-mark-white" viewBox="0 0 24 24">
+      <path d="M19.148 12C12.657 12.94 13.194 12.316 12 19.734C11.148 11.839 10.894 12.988 4.863 12C10.932 10.868 11.115 12.248 12 4.242C13.117 12.101 12.809 10.867 19.148 12Z" fill="currentColor"/>
+      <path d="M11.162 17.289A5.355 5.355 0 0 1 6.697 12.745M6.697 11.255A5.355 5.355 0 0 1 11.162 6.711M12.93 6.726A5.355 5.355 0 0 1 17.303 11.255" fill="none" stroke="currentColor" stroke-width="0.46"/>
+    </symbol>
+    <symbol id="i-spark-solid" viewBox="0 0 24 24"><path d="M12 2.1c.95 5.5 4.45 9 9.9 9.9-5.45.95-8.95 4.45-9.9 9.9-.95-5.45-4.45-8.95-9.9-9.9 5.45-.9 8.95-4.4 9.9-9.9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0M12 18v3M8.5 21h7"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+  </svg>
+
+  <div class="stage">
+    <div class="island" id="island">
+      <button class="pill" id="pill" type="button" tabindex="0" aria-label="OpenAurex">
+        <span class="orb"><svg class="ico"><use href="#i-mark-white"/></svg></span>
+        <span class="pill-live" id="pillLive" aria-hidden="true"><i></i><i></i><i></i></span>
+        <i class="pill-dot" id="pillDot"></i>
+      </button>
+
+      <section class="card" id="expanded" aria-hidden="true">
+        <header class="exp-head">
+          <span class="orb big"><svg class="ico"><use href="#i-mark-white"/></svg></span>
+          <div class="exp-actions">
+            <button class="round-btn" id="btnClient" type="button" title="客户端"><svg class="ico"><use href="#i-arrow-up-right"/></svg></button>
+            <button class="round-btn close" id="btnClose" type="button" title="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+          </div>
+        </header>
+
+        <div class="v-body">
+          <div class="v-mic" id="vMic" data-state="idle" aria-hidden="true">
+            <span class="v-aura"></span>
+            <span class="v-ring r1"></span>
+            <span class="v-ring r2"></span>
+            <span class="v-ring r3"></span>
+            <span class="v-core"><svg class="ico"><use href="#i-mic"/></svg></span>
+          </div>
+          <div class="v-mode">
+            <div class="key-hint"><kbd>F8</kbd></div>
+            <div class="v-wave" id="vWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="heard" id="heard" hidden>
+            <div class="heard-head"><span class="heard-label">识别</span><span class="asr" id="asrChip" hidden></span></div>
+            <div class="heard-text" id="heardText"></div>
+          </div>
+          <div class="steps" id="steps" hidden></div>
+        </div>
+
+        <div class="composer">
+          <input id="islandInput" type="text" placeholder="输入指令" autocomplete="off" spellcheck="false" maxlength="2000">
+          <button class="send-btn" id="btnIslandSend" type="button" title="发送" aria-label="发送" disabled><svg class="ico"><use href="#i-send"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="island.js"></script>
+</body>
+</html>

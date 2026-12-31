@@ -1,0 +1,311 @@
+{
+  "generatedAt": "2026-12-31T10:40:22.306Z",
+  "version": "2.3.0",
+  "costModel": {
+    "samples": 488,
+    "ratesPerToken": {
+      "cached": 2.9999999999999917e-9,
+      "input": 1.5000000000000002e-7,
+      "output": 6.000000000000004e-7
+    },
+    "avgIn": 14959.9,
+    "avgCached": 11963,
+    "avgFresh": 2996.9,
+    "avgOut": 90.5,
+    "avgUsd": 0.000539691713114754,
+    "duplicateRate": 0.0389344262295082
+  },
+  "prompts": {
+    "baseline": {
+      "deepseek": {
+        "system.md": {
+          "bytes": 14538,
+          "activeChars": 5677,
+          "tokens": 4242
+        },
+        "quick.md": {
+          "bytes": 2900,
+          "activeChars": 946,
+          "tokens": 711
+        },
+        "tools.toml": {
+          "bytes": 6778,
+          "activeChars": 3195,
+          "tokens": 2057
+        },
+        "notes.toml": {
+          "bytes": 1984,
+          "activeChars": 1199,
+          "tokens": 597
+        },
+        "totalTokens": 7607
+      },
+      "openai": {
+        "system.md": {
+          "bytes": 12524,
+          "activeChars": 4429,
+          "tokens": 3620
+        },
+        "quick.md": {
+          "bytes": 2900,
+          "activeChars": 946,
+          "tokens": 711
+        },
+        "tools.toml": {
+          "bytes": 6293,
+          "activeChars": 2946,
+          "tokens": 1921
+        },
+        "notes.toml": {
+          "bytes": 1984,
+          "activeChars": 1199,
+          "tokens": 597
+        },
+        "totalTokens": 6849
+      }
+    },
+    "optimized": {
+      "deepseek": {
+        "system.md": {
+          "bytes": 7012,
+          "activeChars": 2998,
+          "tokens": 1966
+        },
+        "quick.md": {
+          "bytes": 1849,
+          "activeChars": 597,
+          "tokens": 435
+        },
+        "tools.toml": {
+          "bytes": 4609,
+          "activeChars": 2458,
+          "tokens": 1353
+        },
+        "notes.toml": {
+          "bytes": 1163,
+          "activeChars": 591,
+          "tokens": 354
+        },
+        "totalTokens": 4108
+      },
+      "openai": {
+        "system.md": {
+          "bytes": 6080,
+          "activeChars": 2230,
+          "tokens": 1689
+        },
+        "quick.md": {
+          "bytes": 1849,
+          "activeChars": 597,
+          "tokens": 435
+        },
+        "tools.toml": {
+          "bytes": 4609,
+          "activeChars": 2458,
+          "tokens": 1353
+        },
+        "notes.toml": {
+          "bytes": 1163,
+          "activeChars": 591,
+          "tokens": 354
+        },
+        "totalTokens": 3831
+      }
+    },
+    "savedTokens": 3499,
+    "savedPct": 46
+  },
+  "perRequest": {
+    "baseline": {
+      "cached": 11963,
+      "fresh": 2996.9,
+      "out": 90.5,
+      "usd": 0.000539724,
+      "effectiveUsdWithDuplicates": 0.0005615891513859275
+    },
+    "optimized": {
+      "cached": 8464,
+      "fresh": 2122.15,
+      "out": 90.5,
+      "usd": 0.00039801450000000004,
+      "effectiveUsdWithDuplicates": 0.00040672159759061834
+    },
+    "duplicateRateBefore": 3.89,
+    "duplicateRateAfterModeled": 1.79,
+    "requestFactor": 1.0219,
+    "costReductionPct": 27.6
+  },
+  "screenshot": {
+    "openaiSmallHeight": {
+      "before": 600,
+      "after": 480,
+      "imageTokenReductionPct": 36
+    },
+    "jpegQuality": {
+      "before": 85,
+      "after": 78
+    },
+    "keepTokens": {
+      "deepseek": {
+        "before": 18000,
+        "after": 9000
+      },
+      "openai": {
+        "before": 32000,
+        "after": 14000
+      }
+    },
+    "hedgeMs": {
+      "before": 1500,
+      "after": 2500
+    },
+    "maxParallel": {
+      "before": 3,
+      "after": 2
+    }
+  },
+  "audio": {
+    "bytesPerSecondBefore": 192044,
+    "bytesPerSecondAfter": 32044,
+    "reductionPct": 83.3
+  },
+  "duplexMeasured": {
+    "vadAcousticConfirmationMs": 80,
+    "vadCpuOverheadMs": {
+      "avg": 0.03,
+      "p50": 0.02,
+      "p95": 0.08,
+      "max": 0.35
+    },
+    "bargeInReactionMs": {
+      "avg": 80,
+      "p50": 80,
+      "p95": 80,
+      "max": 80.1
+    },
+    "endpointHangoverMs": 240,
+    "staleDroppedOnInterrupt": 1,
+    "instructionsAfterInterrupt": 0,
+    "correctionCorpus": [
+      {
+        "text": "不是，换成记事本",
+        "kind": "replace",
+        "canonical": "改：记事本",
+        "savedTokens": 3,
+        "local": false
+      },
+      {
+        "text": "不对，不是计算器，改成打开浏览器",
+        "kind": "replace",
+        "canonical": "改：打开浏览器",
+        "savedTokens": 9,
+        "local": false
+      },
+      {
+        "text": "停，别做了",
+        "kind": "cancel",
+        "canonical": "",
+        "savedTokens": 5,
+        "local": true
+      },
+      {
+        "text": "算了，不要了",
+        "kind": "cancel",
+        "canonical": "",
+        "savedTokens": 6,
+        "local": true
+      },
+      {
+        "text": "先别动，取消刚才的操作",
+        "kind": "cancel",
+        "canonical": "",
+        "savedTokens": 11,
+        "local": true
+      },
+      {
+        "text": "改一下，改成最大化当前窗口",
+        "kind": "replace",
+        "canonical": "改：最大化当前窗口",
+        "savedTokens": 4,
+        "local": false
+      },
+      {
+        "text": "另外顺便截个图",
+        "kind": "append",
+        "canonical": "加：顺便截个图",
+        "savedTokens": 1,
+        "local": false
+      },
+      {
+        "text": "撤销上一步",
+        "kind": "undo",
+        "canonical": "撤销上一步",
+        "savedTokens": 0,
+        "local": false
+      },
+      {
+        "text": "继续刚才那个",
+        "kind": "resume",
+        "canonical": "继续刚才的任务",
+        "savedTokens": 0,
+        "local": false
+      },
+      {
+        "text": "重新来，打开设置",
+        "kind": "replace",
+        "canonical": "改：打开设置",
+        "savedTokens": 2,
+        "local": false
+      }
+    ],
+    "correctionTokens": {
+      "raw": 88,
+      "saved": 41,
+      "savedPct": 46.6
+    },
+    "localCancels": 3,
+    "commandCorpus": [
+      {
+        "text": "帮我打开记事本",
+        "local": true
+      },
+      {
+        "text": "打开计算器",
+        "local": true
+      },
+      {
+        "text": "请麻烦 启动一下画图",
+        "local": true
+      },
+      {
+        "text": "打开设置",
+        "local": true
+      },
+      {
+        "text": "打开任务管理器",
+        "local": true
+      },
+      {
+        "text": "打开文件资源管理器",
+        "local": true
+      },
+      {
+        "text": "运行命令提示符",
+        "local": true
+      },
+      {
+        "text": "打开桌面上的报告.docx",
+        "local": false
+      },
+      {
+        "text": "关掉记事本",
+        "local": false
+      },
+      {
+        "text": "把当前窗口最大化",
+        "local": false
+      }
+    ],
+    "localFastPathHitRatePct": 70
+  }
+}

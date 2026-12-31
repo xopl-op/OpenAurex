@@ -1,0 +1,27 @@
+{
+  "name": "openaurex",
+  "productName": "OpenAurex",
+  "version": "2.3.0",
+  "private": true,
+  "description": "OpenAurex — 按住 F8 说话的 DeepSeek 语音桌面引擎。制作人 Aurex Technology",
+  "author": "Aurex Technology",
+  "license": "MIT",
+  "keywords": ["voice-assistant", "desktop-automation", "computer-use", "deepseek", "asr", "electron", "windows"],
+  "os": ["win32"],
+  "cpu": ["x64"],
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "node scripts/run-electron.js .",
+    "start:island": "node scripts/run-electron.js . --island",
+    "assets": "node scripts/run-electron.js scripts/generate-assets.js",
+    "test": "node --test test/config-engine.test.js test/voice-text.test.js test/engine-config.test.js test/voice-proxy.test.js test/logo.test.js test/sketch.test.js test/duplex.test.js",
+    "bench": "node scripts/benchmark.js",
+    "e2e": "node scripts/run-electron.js test/e2e.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

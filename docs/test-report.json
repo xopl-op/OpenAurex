@@ -1,0 +1,592 @@
+{
+  "startedAt": "2026-12-31T10:46:57.392Z",
+  "version": "2.3.0",
+  "checks": [
+    {
+      "name": "startup animation present on launch",
+      "ok": true,
+      "detail": {
+        "classes": "app booting",
+        "hasBoot": true,
+        "hasGlyph": true,
+        "word": "OpenAurex",
+        "bootAnimation": "bootGlyph"
+      }
+    },
+    {
+      "name": "boot animation hands over to the stage",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "home is minimal: mic + F8 chip + composer only",
+      "ok": true,
+      "detail": {
+        "title": "OpenAurex",
+        "keyDot": "ok",
+        "stage": "ready",
+        "noteHidden": true,
+        "keyHint": "F8",
+        "placeholder": "输入指令",
+        "sendDisabled": true,
+        "heardHidden": true,
+        "logs": 0,
+        "islandText": "",
+        "textNodes": 0,
+        "visibleButtons": 10,
+        "viewport": "960x650"
+      }
+    },
+    {
+      "name": "client shows almost no text nodes",
+      "ok": true,
+      "detail": {
+        "buttons": 10,
+        "viewport": "960x650"
+      }
+    },
+    {
+      "name": "status bar shows model, engine and voice state",
+      "ok": true,
+      "detail": {
+        "model": "DeepSeek · deepseek-flash",
+        "engine": "引擎就绪",
+        "voice": "语音待命"
+      }
+    },
+    {
+      "name": "client layout is compact with a full-height activity log",
+      "ok": true,
+      "detail": {
+        "padTop": 2,
+        "logH": 310,
+        "viewportH": 650
+      }
+    },
+    {
+      "name": "version, maker and DeepSeek default",
+      "ok": true,
+      "detail": {
+        "app": {
+          "name": "OpenAurex",
+          "version": "2.3.0",
+          "maker": "Aurex Technology",
+          "userDataDir": "<TEST_USER_DATA>",
+          "runtimeDir": "<REPO>\\runtime\\engine",
+          "platform": "win32",
+          "electron": "45.8.2",
+          "node": "24.24.0"
+        },
+        "provider": "deepseek",
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "name": "voice proxy + OpenAurex runtime ready",
+      "ok": true,
+      "detail": {
+        "port": 17863,
+        "model": "deepseek / deepseek-flash（effort none）"
+      }
+    },
+    {
+      "name": "runtime settings: DeepSeek provider, proxy ASR, effort none",
+      "ok": true,
+      "detail": {
+        "port": 17863
+      }
+    },
+    {
+      "name": "island shortcut is Ctrl+Alt+Space (fallback only if already held)",
+      "ok": true,
+      "detail": {
+        "accelerator": "Control+Alt+Shift+J",
+        "registered": true,
+        "error": null
+      }
+    },
+    {
+      "name": "client shows voice-input animation while recognizing",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ASR proxy trims, downsamples and cleans transcript",
+      "ok": true,
+      "detail": {
+        "text": "打开记事本",
+        "wav": {
+          "sampleRate": 16000,
+          "channels": 1,
+          "bits": 16,
+          "dataSize": 46080,
+          "bytes": 46305
+        }
+      }
+    },
+    {
+      "name": "only transcript + action are logged (thinking/meta/text dropped)",
+      "ok": true,
+      "detail": {
+        "logs": [
+          {
+            "cls": "log-item log-cmd",
+            "text": "语音打开记事本"
+          },
+          {
+            "cls": "log-item log-action",
+            "text": "打开「记事本」"
+          }
+        ],
+        "total": 2,
+        "asr": "486 ms",
+        "asrTitle": "识别 486 ms · 音频 2.10 s · 上传 45 KB（原 197 KB）",
+        "stage": "working"
+      }
+    },
+    {
+      "name": "ASR tooltip shows upload savings",
+      "ok": true,
+      "detail": "识别 486 ms · 音频 2.10 s · 上传 45 KB（原 197 KB）"
+    },
+    {
+      "name": "transcript and action log stay after idle",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "errors are shown inline",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "text composer enables send when text is typed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "text command goes through IPC and renders with 文字 tag",
+      "ok": true,
+      "detail": {
+        "tag": "文字",
+        "text": "文字打开 VS Code",
+        "input": ""
+      }
+    },
+    {
+      "name": "common app launch runs locally with zero model tokens",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "sketch command runs locally without the model",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "stop button stops engine",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "start button brings engine back to ready",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "settings modal minimal: DeepSeek key + model + mic",
+      "ok": true,
+      "detail": {
+        "ds": "已连接 · 39 ms",
+        "provider": "deepseek",
+        "baseUrl": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "openaiHidden": true,
+        "keyValue": "",
+        "mic": "",
+        "hintCount": 0,
+        "providerButtons": 2
+      }
+    },
+    {
+      "name": "DeepSeek key invalid/recover flow works",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "selecting compatible provider fills defaults and reveals key field",
+      "ok": true,
+      "detail": {
+        "active": "openai",
+        "base": "https://api.openai.com/v1",
+        "model": "gpt-6.1-terra",
+        "rowShown": true
+      }
+    },
+    {
+      "name": "runtime settings switched to the compatible model, speech still DeepSeek ASR proxy",
+      "ok": true,
+      "detail": {
+        "openai": [
+          "auth = \"api_key\"                   # api_key | chatgpt: use a ChatGPT plan after logging in\r",
+          "model = \"gpt-test\"\r",
+          "effort = \"none\"\r",
+          "think = \"medium\"                   # effort for the first step when Live asks for planning; \"none\" disables it\r",
+          "tier = \"fast\"                      # fast | default (half the price, about 1 s slower)\r",
+          "small_height = 480\r",
+          "keep_tokens = 14000\r",
+          "url = \"http://127.0.0.1:54869\"\r"
+        ],
+        "transcribe": "usd_per_hour = 0.058               # for cost tracking only\r\nkey_env = \"DEEPSEEK_API_KEY\"\r\nurl = \"http://127.0.0.1:17863\""
+      }
+    },
+    {
+      "name": "OpenAurex engine boots with the compatible provider",
+      "ok": true,
+      "detail": "openai / gpt-test（effort none, tier fast）"
+    },
+    {
+      "name": "switching back restores DeepSeek defaults",
+      "ok": true,
+      "detail": "deepseek / deepseek-flash（effort none）"
+    },
+    {
+      "name": "microphone syncs to engine runtime",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "client visible before opening island",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "opening the island hides the client and starts collapsed",
+      "ok": true,
+      "detail": {
+        "clientVisible": false,
+        "islandVisible": true,
+        "bounds": {
+          "x": 724,
+          "y": 45,
+          "width": 472,
+          "height": 384
+        },
+        "expanded": false
+      }
+    },
+    {
+      "name": "island is minimal: orb + dot + F8 chip + composer",
+      "ok": true,
+      "detail": {
+        "pillText": "",
+        "dot": "pill-dot ok",
+        "micState": "idle",
+        "keyHint": "F8",
+        "placeholder": "输入指令",
+        "sendDisabled": true,
+        "heardHidden": true,
+        "stepsHidden": true,
+        "noHints": true,
+        "noFoot": true,
+        "noStatus": true
+      }
+    },
+    {
+      "name": "hover expands the island in place without resizing the window",
+      "ok": true,
+      "detail": {
+        "x": 28,
+        "y": 6,
+        "w": 416,
+        "h": 330,
+        "expanded": true
+      }
+    },
+    {
+      "name": "island send enables on text",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "island typed command works, thinking hidden",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "island shows voice-input animation while recognizing",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "second voice request recognized",
+      "ok": true,
+      "detail": {
+        "request_id": "asr-mock-2",
+        "text": "把当前窗口最大化",
+        "duration_ms": 1200
+      }
+    },
+    {
+      "name": "island shows transcript, latency and only the action step",
+      "ok": true,
+      "detail": {
+        "heard": "把当前窗口最大化",
+        "asr": "437 ms",
+        "steps": [
+          {
+            "cls": "step step-action",
+            "text": "最大化当前窗口"
+          }
+        ],
+        "mic": "working"
+      }
+    },
+    {
+      "name": "client stays hidden while island is used",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "collapsed pill shows status via a single dot",
+      "ok": true,
+      "detail": {
+        "dot": "pill-dot ok",
+        "cls": "island is-entering",
+        "iw": 472,
+        "rect": [
+          220,
+          46
+        ]
+      }
+    },
+    {
+      "name": "collapsed island keeps the client hidden and the window fixed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "closing island restores client with island voice + text activity",
+      "ok": true,
+      "detail": {
+        "heard": "把当前窗口最大化",
+        "logText": "语音打开记事本打开「记事本」未检测到语音，请检查麦克风文字打开 VS Code打开 VS Code文字打开计算器打开计算器（预演）文字打开画图画个鸭子在画图里画一只鸭子画好了：一只鸭子（9 笔）打开 VS Code 窗口语音把当前窗口最大化最大化当前窗口",
+        "voiceTagged": true,
+        "textTagged": true
+      }
+    },
+    {
+      "name": "escape hides the hover-expanded island",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "real OpenAurex engine transcribes through the local voice proxy",
+      "ok": true,
+      "detail": {
+        "recognized": "语音：打开记事本",
+        "elapsedMs": 817,
+        "transcribeErrors": 0
+      }
+    },
+    {
+      "name": "client exposes continuous-voice switch",
+      "ok": true,
+      "detail": {
+        "on": "1",
+        "role": "switch"
+      }
+    },
+    {
+      "name": "full-duplex barge-in fires while engine is working",
+      "ok": true,
+      "detail": {
+        "bargeIns": 3,
+        "bargeInMsAvg": 5.8,
+        "localCancels": 1,
+        "corrections": 1,
+        "savedTokens": 8,
+        "sentCorrection": true,
+        "clientLog": "语音打开记事本打开「记事本」未检测到语音，请检查麦克风文字打开 VS Code打开 VS Code文字打开计算器打开计算器（预演）文字打开画图画个鸭子在画图里画一只鸭子画好了：一只鸭子（9 笔）打开 VS Code 窗口语音把当前窗口最大化最大化当前窗口纠偏改：记事本"
+      }
+    },
+    {
+      "name": "barge-in correction canonicalized and cancel resolved locally",
+      "ok": true,
+      "detail": {
+        "bargeIns": 3,
+        "bargeInMsAvg": 5.8,
+        "localCancels": 1,
+        "corrections": 1,
+        "savedTokens": 8,
+        "sentCorrection": true,
+        "clientLog": "语音打开记事本打开「记事本」未检测到语音，请检查麦克风文字打开 VS Code打开 VS Code文字打开计算器打开计算器（预演）文字打开画图画个鸭子在画图里画一只鸭子画好了：一只鸭子（9 笔）打开 VS Code 窗口语音把当前窗口最大化最大化当前窗口纠偏改：记事本"
+      }
+    },
+    {
+      "name": "voice requests went through the accelerator (UI flow + real engine)",
+      "ok": true,
+      "detail": {
+        "voice": {
+          "running": true,
+          "port": 17863,
+          "ok": 5,
+          "err": 0
+        },
+        "mockAsr": {
+          "models": 7,
+          "asr": 5,
+          "authFail": 1
+        }
+      }
+    },
+    {
+      "name": "final state back on DeepSeek default with valid keys",
+      "ok": true,
+      "detail": {
+        "provider": "deepseek",
+        "key": "ready",
+        "engine": "ready"
+      }
+    },
+    {
+      "name": "no renderer console errors were recorded",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-voice-home.png",
+      "bytes": 27550
+    },
+    {
+      "name": "02-voice-actions.png",
+      "bytes": 35943
+    },
+    {
+      "name": "03-settings.png",
+      "bytes": 49878
+    },
+    {
+      "name": "04-key-invalid.png",
+      "bytes": 48747
+    },
+    {
+      "name": "05-provider-openai.png",
+      "bytes": 49709
+    },
+    {
+      "name": "06-island-ready.png",
+      "bytes": 42032
+    },
+    {
+      "name": "07-island-voice.png",
+      "bytes": 47893
+    },
+    {
+      "name": "08-island-collapsed.png",
+      "bytes": 7505
+    },
+    {
+      "name": "09-client-after-island.png",
+      "bytes": 40472
+    }
+  ],
+  "consoleWarnings": [],
+  "providerSwitch": {
+    "openaiModel": "gpt-test",
+    "openaiBaseUrl": "http://127.0.0.1:54869",
+    "voiceProxyPort": 17863,
+    "finalProvider": "deepseek",
+    "finalModel": "deepseek / deepseek-flash（effort none）"
+  },
+  "collapsed": {
+    "pill": {
+      "dot": "pill-dot ok",
+      "cls": "island is-entering",
+      "iw": 472,
+      "rect": [
+        220,
+        46
+      ]
+    },
+    "bounds": {
+      "x": 724,
+      "y": 45,
+      "width": 472,
+      "height": 384
+    }
+  },
+  "realEngineVoice": {
+    "recognized": "语音：打开记事本",
+    "elapsedMs": 817,
+    "transcribeErrors": 0
+  },
+  "duplex": {
+    "bargeIns": 3,
+    "bargeInMsAvg": 5.8,
+    "localCancels": 1,
+    "corrections": 1,
+    "savedTokens": 8,
+    "sentCorrection": true,
+    "clientLog": "语音打开记事本打开「记事本」未检测到语音，请检查麦克风文字打开 VS Code打开 VS Code文字打开计算器打开计算器（预演）文字打开画图画个鸭子在画图里画一只鸭子画好了：一只鸭子（9 笔）打开 VS Code 窗口语音把当前窗口最大化最大化当前窗口纠偏改：记事本"
+  },
+  "final": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "baseUrl": "https://api.deepseek.com",
+    "key": {
+      "state": "ready",
+      "status": 200,
+      "lastMs": 3.5,
+      "error": null,
+      "at": 1798714047881
+    },
+    "providerKey": {
+      "state": "ready",
+      "status": 200,
+      "lastMs": 3.5,
+      "error": null,
+      "at": 1798714047881
+    },
+    "voice": {
+      "running": true,
+      "port": 17863,
+      "ok": 5,
+      "err": 0
+    },
+    "engine": {
+      "state": "ready",
+      "execute": false,
+      "model": "deepseek / deepseek-flash（effort none）"
+    },
+    "mockAsr": {
+      "counts": {
+        "models": 7,
+        "asr": 5,
+        "authFail": 1
+      },
+      "lastWav": {
+        "sampleRate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "dataSize": 46080,
+        "bytes": 46305
+      }
+    },
+    "shortcut": {
+      "accelerator": "Control+Alt+Shift+J",
+      "registered": true,
+      "error": null
+    },
+    "sentToEngine": [
+      "打开 VS Code",
+      "打开 VS Code",
+      "改：记事本"
+    ]
+  },
+  "finishedAt": "2026-12-31T10:47:47.376Z",
+  "ok": true,
+  "error": null
+}

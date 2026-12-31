@@ -1,0 +1,55 @@
+﻿# Tool/field descriptions as the model sees them. Keys fixed; missing key uses default.
+
+# act steps
+act = "用鼠标键盘操作电脑，一步或数步按顺序做，中间不再看屏幕；截图能定的步骤一次写全。steps 每步以 do 开头，取值：click、double_click、right_click、move、drag、hold、release、scroll、type_text、hotkey、open_app、pause、wait、task、take_note。"
+click = "左键点 (x, y)，原点左上角。"
+double_click = "双击（桌面图标、文件）。"
+right_click = "右键点一下。"
+move = "移到 (x, y) 不点（悬停菜单；按住键时即拖动）。"
+drag = "从 (x, y) 按住左键拖到 (to_x, to_y) 松开：挪窗、滑块、拖文件、框选。"
+hold = "按住 keys 到 release，中间可做别的步骤或看新截图；keys 如 shift、w、mouse_left/mouse_right/mouse_middle（鼠标键按当前光标位置，先 move）。20 秒无下一步自动松开。"
+release = "松开所有按住的键和鼠标键。"
+scroll = "在 (x, y) 滚滚轮，一格约三行。"
+type_text = "在当前输入位置打字；先确认光标已在输入框。换行只用于纯文本编辑器。"
+hotkey = "按单键或组合键：enter、esc、ctrl+f、ctrl+l、alt+tab、alt+f4、win+r、win+up。"
+open_app = "像人那样打开程序：win→打名字→回车；名字用开始菜单叫法，先纠正同音错字（既是本→记事本、计算起→计算器、话图→画图）。只说浏览器指 Chrome。"
+pause = "写在两步之间，后一步延迟这么多毫秒；末尾等同 wait；按住键时仍按时间等。"
+act_wait = "写在最后：等下一张图，不用写时间。画面停稳就截，无动静约 1.5 秒截，一直动最多 2.5 秒。"
+task = "给正在做的事起名（2–10 字）显示在屏幕顶上，如：比较显卡价格。name=null 收起。"
+take_note = "给自己记一笔：查到什么、排除了什么、接下来做什么。"
+
+# screenshots
+look_closer = "放大 (x, y) 到 (to_x, to_y) 一块，按当前截图算；与下一张截图一起给，用于读小字、认小图标、找挤在一起的按钮。"
+look_back = "重看列出的旧画面，最多四张，与下一张截图一起给；只能看，坐标按当前屏幕算。"
+switch_display = "换到另一块屏幕，下一张截图是它的；坐标按看到的那张算。"
+
+# annotations
+draw = "在屏幕上画一笔（不属于窗口，点击穿过）。line：依次经过的点的平滑线（最常用是在目标下画短横线）；arrow：首尾两点；circle/box：目标对角，留一点空。用已有 id 即替换。画示意图时 text 是框/圈/箭头上的字。"
+draw_text = "框/圈/箭头上的字；普通标注写 null。"
+draw_points = "[[x, y], ...] 截图像素。"
+label = "在 (x, y) 写一行字；普通一行约占截图高 3%，每汉字约占宽 1%。auto 深底白字；plate=none 无底板。"
+label_text = "一行最多约 30 汉字，最多 5 行，不用 markdown。"
+label_with = "说明哪个标注的 id；用户关字时一起消失，没有写 null。"
+edit_text = "擦/改字里一行（从 1 起）；比末行多 1 为加行，空文字为删行。"
+move_mark = "把标注挪到新 (x, y)，附着的箭头跟随。"
+restyle = "改标注大小/颜色/底色；id=all 全部，auto 不变。"
+erase = "擦掉标注；id=all 全部。"
+reply = "对用户说一句话显示在屏幕上；(x, y) 左上角，均为 null 则自动找空处。size/color/plate 同 label。说完即 finished=true。"
+reply_text = "约 80 汉字内，用户语言，大白话，不用 markdown，可换行。"
+mark_id = "标注短名，如 u1。"
+stay = "short 几秒；long 约半分钟；keep 一直留着。"
+
+# control flow
+wait = "现在没要做的。for=user 等用户说话；for=step 用户自己动手（你已标出），动手后给新截图；for=screen 等加载/变化，发生后叫你。"
+ask_confirm = "收不回的一步前先问；what 用一句短话写清要做什么、对什么做，能放进“要……吗？”。"
+done = "用户要的都办完，屏幕上也看得到。"
+
+# text-only request
+quick_open_app = "从开始菜单打开一个程序。"
+quick_open_app_name = "程序在开始菜单里的叫法。"
+quick_wait = "其他情况。"
+quick_erase = "擦掉屏幕上画的、写的东西。"
+quick_erase_id = "all，或清单里某个标注 id。"
+quick_erase_only = "用户没有要别的就是 true。"
+quick_show_again = "把已消失的字再写回屏幕。"
+quick_show_again_id = "清单里那条字的 id。"

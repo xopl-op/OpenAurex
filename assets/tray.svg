@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="trayMark" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="18" y2="20"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#ececf1"/><stop offset="1" stop-color="#c9cad4"/></linearGradient>
+  </defs>
+  <g transform="translate(1.6 1.6) scale(2.533)">
+    <path d="M19.148 12C12.657 12.94 13.194 12.316 12 19.734C11.148 11.839 10.894 12.988 4.863 12C10.932 10.868 11.115 12.248 12 4.242C13.117 12.101 12.809 10.867 19.148 12Z" fill="url(#trayMark)"/>
+    <path d="M11.162 17.289A5.355 5.355 0 0 1 6.697 12.745M6.697 11.255A5.355 5.355 0 0 1 11.162 6.711M12.93 6.726A5.355 5.355 0 0 1 17.303 11.255" fill="none" stroke="url(#trayMark)" stroke-width="0.42"/>
+  </g>
+</svg>

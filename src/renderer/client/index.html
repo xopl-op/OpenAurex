@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAurex</title>
+  <link rel="stylesheet" href="client.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="aurexGrad" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0" stop-color="#4d9bff"/>
+        <stop offset="0.38" stop-color="#8b7dff"/>
+        <stop offset="0.7" stop-color="#ef6aa5"/>
+        <stop offset="1" stop-color="#ffb36b"/>
+      </linearGradient>
+      <linearGradient id="markGrad" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="18" y2="20">
+        <stop offset="0" stop-color="#3a3d47"/>
+        <stop offset="0.45" stop-color="#22242b"/>
+        <stop offset="1" stop-color="#0f1014"/>
+      </linearGradient>
+      <linearGradient id="markSilver" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="18" y2="20">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.45" stop-color="#ececf1"/>
+        <stop offset="1" stop-color="#c9cad4"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-mark" viewBox="0 0 24 24">
+      <path d="M19.148 12C12.657 12.94 13.194 12.316 12 19.734C11.148 11.839 10.894 12.988 4.863 12C10.932 10.868 11.115 12.248 12 4.242C13.117 12.101 12.809 10.867 19.148 12Z" fill="url(#markGrad)"/>
+      <path d="M11.162 17.289A5.355 5.355 0 0 1 6.697 12.745M6.697 11.255A5.355 5.355 0 0 1 11.162 6.711M12.93 6.726A5.355 5.355 0 0 1 17.303 11.255" fill="none" stroke="url(#markGrad)" stroke-width="0.42"/>
+    </symbol>
+    <symbol id="i-mark-silver" viewBox="0 0 24 24">
+      <path d="M19.148 12C12.657 12.94 13.194 12.316 12 19.734C11.148 11.839 10.894 12.988 4.863 12C10.932 10.868 11.115 12.248 12 4.242C13.117 12.101 12.809 10.867 19.148 12Z" fill="url(#markSilver)"/>
+      <path d="M11.162 17.289A5.355 5.355 0 0 1 6.697 12.745M6.697 11.255A5.355 5.355 0 0 1 11.162 6.711M12.93 6.726A5.355 5.355 0 0 1 17.303 11.255" fill="none" stroke="url(#markSilver)" stroke-width="0.34"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0M12 18v3M8.5 21h7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 12h2M10 12h10M4 17h6M14 17h6"/><circle cx="14" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></symbol>
+    <symbol id="i-island" viewBox="0 0 24 24"><rect x="2.5" y="6.2" width="19" height="8.2" rx="4.1"/><circle cx="7" cy="10.3" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.2"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><rect x="7" y="7" width="12" height="12" rx="2.2"/><path d="M4.5 15.5V6A1.5 1.5 0 0 1 6 4.5h9.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12 8 5.4Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.35-5.65M20 4.2v4.3h-4.3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3.4 19 11l-6.2 1.6L9.6 19z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+  </svg>
+
+  <div class="app booting" id="app">
+    <div class="boot" aria-hidden="true">
+      <div class="boot-stage">
+        <span class="boot-aurora"></span>
+        <span class="boot-halo"></span>
+        <span class="boot-wave boot-wave-1"></span>
+        <span class="boot-wave boot-wave-2"></span>
+        <span class="boot-wave boot-wave-3"></span>
+        <svg class="boot-glyph" viewBox="0 0 24 24">
+          <path class="boot-star-line" d="M19.148 12C12.657 12.94 13.194 12.316 12 19.734C11.148 11.839 10.894 12.988 4.863 12C10.932 10.868 11.115 12.248 12 4.242C13.117 12.101 12.809 10.867 19.148 12Z"/>
+          <path class="boot-star" d="M19.148 12C12.657 12.94 13.194 12.316 12 19.734C11.148 11.839 10.894 12.988 4.863 12C10.932 10.868 11.115 12.248 12 4.242C13.117 12.101 12.809 10.867 19.148 12Z"/>
+          <path class="boot-arc boot-arc-1" d="M11.162 17.289A5.355 5.355 0 0 1 6.697 12.745"/>
+          <path class="boot-arc boot-arc-2" d="M6.697 11.255A5.355 5.355 0 0 1 11.162 6.711"/>
+          <path class="boot-arc boot-arc-3" d="M12.93 6.726A5.355 5.355 0 0 1 17.303 11.255"/>
+        </svg>
+        <div class="boot-word">OpenAurex</div>
+        <span class="boot-underline"></span>
+      </div>
+    </div>
+
+    <header class="titlebar drag-region">
+      <span class="brand-mark" title="OpenAurex · Aurex Technology"><span class="brand-tile"><svg class="ico"><use href="#i-mark-silver"/></svg></span><span class="brand-word">OPENAUREX</span></span>
+      <div class="title-actions no-drag">
+        <button class="dot-btn" id="keyChip" title="设置"><i id="keyDot"></i></button>
+        <button class="icon-btn" id="btnOpenIsland" title="原子岛 · Ctrl+Alt+Space" aria-label="原子岛"><svg class="ico"><use href="#i-island"/></svg></button>
+        <button class="icon-btn" id="btnSettings" title="设置" aria-label="设置"><svg class="ico"><use href="#i-settings"/></svg></button>
+        <div class="win-controls">
+          <button class="win-btn" id="btnWinMin" title="最小化" aria-label="最小化"><svg class="ico"><use href="#i-minus"/></svg></button>
+          <button class="win-btn" id="btnWinMax" title="最大化" aria-label="最大化"><svg class="ico" id="winMaxIcon"><use href="#i-maximize"/></svg></button>
+          <button class="win-btn win-close" id="btnWinClose" title="隐藏到托盘" aria-label="隐藏到托盘"><svg class="ico"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="banner" id="banner" hidden>
+      <span class="banner-dot"></span>
+      <span class="banner-text" id="bannerText"></span>
+      <button class="banner-btn" id="btnBannerFix">设置</button>
+    </div>
+
+    <main class="main">
+      <section class="stage" id="stage" data-state="idle">
+        <div class="mic" aria-hidden="true">
+          <span class="ring r1"></span>
+          <span class="ring r2"></span>
+          <span class="ring r3"></span>
+          <span class="ring ripple"></span>
+          <span class="mic-core"><svg class="ico"><use href="#i-mic"/></svg></span>
+        </div>
+        <div class="stage-mode">
+          <div class="key-hint"><kbd>F8</kbd></div>
+          <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="stage-note" id="stageNote" hidden></div>
+
+        <div class="heard" id="heardBox" hidden>
+          <div class="heard-head"><span class="heard-label">识别</span><span class="asr-chip" id="asrChip" hidden></span></div>
+          <div class="heard-text" id="heardText"></div>
+        </div>
+      </section>
+
+      <div class="composer">
+        <input id="cmdInput" type="text" placeholder="输入指令" autocomplete="off" spellcheck="false" maxlength="2000">
+        <button class="send-btn" id="btnSendCmd" type="button" title="发送" aria-label="发送" disabled><svg class="ico"><use href="#i-send"/></svg></button>
+      </div>
+
+      <section class="activity" id="activity">
+        <div class="activity-tools">
+          <button class="chip" id="btnExecMode" title="执行操作 / 仅预演"><svg class="ico"><use href="#i-cursor"/></svg></button>
+          <button class="icon-btn sm" id="btnEngineRestart" title="重启引擎" hidden><svg class="ico"><use href="#i-refresh"/></svg></button>
+          <button class="icon-btn sm" id="btnEngineToggle" title="停止 / 启动引擎"><svg class="ico"><use href="#i-stop"/></svg></button>
+        </div>
+        <div class="log" id="log"><div class="log-lines" id="logLines"></div></div>
+      </section>
+
+      <footer class="statusbar" id="statusBar">
+        <span class="sb-item sb-model"><i class="sb-dot" id="sbDot"></i><span id="sbModelText"></span></span>
+        <span class="sb-item" id="sbEngine"></span>
+        <span class="sb-item" id="sbVoice"></span>
+        <span class="sb-item sb-duplex" id="sbDuplex" role="switch" tabindex="0" aria-checked="false" title="全双工连续语音 · 点击切换"><i class="sb-dot"></i><span id="sbDuplexText">全双工</span></span>
+        <span class="sb-spacer"></span>
+        <span class="sb-key"><kbd>F8</kbd>说话</span>
+        <span class="sb-key"><kbd>Ctrl+Alt+Space</kbd>原子岛</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <b id="settingsTitle">设置</b>
+        <button class="icon-btn" id="btnSettingsClose" title="关闭" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-scroll">
+        <section class="m-section">
+          <div class="m-title"><span>DeepSeek Key</span><span class="modal-status" id="dsKeyStatus"></span></div>
+          <div class="input-row">
+            <input id="setApiKey" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false">
+            <button id="btnToggleKey" class="inline-btn" type="button">显示</button>
+            <button class="btn btn-primary" id="btnSaveKey" type="button">保存</button>
+          </div>
+        </section>
+        <hr>
+        <section class="m-section">
+          <div class="m-title"><span>模型</span><span class="modal-status" id="modelStatus"></span></div>
+          <div class="segmented" id="providerSeg" role="group" aria-label="模型服务">
+            <button type="button" data-provider="deepseek">DeepSeek</button>
+            <button type="button" data-provider="openai">兼容</button>
+          </div>
+          <div class="field-grid">
+            <div>
+              <label for="setBaseUrl">接口</label>
+              <input id="setBaseUrl" type="text" placeholder="https://api.deepseek.com" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label for="setModel">名称</label>
+              <input id="setModel" type="text" placeholder="deepseek-flash" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div id="openaiKeyRow" hidden>
+            <label for="setOpenaiKey">OpenAI Key</label>
+            <div class="input-row">
+              <input id="setOpenaiKey" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false">
+              <button id="btnToggleOpenaiKey" class="inline-btn" type="button">显示</button>
+            </div>
+          </div>
+          <div class="m-actions"><button class="btn btn-primary" id="btnSaveModel" type="button">保存模型</button></div>
+        </section>
+        <hr>
+        <section class="m-section">
+          <div class="m-title"><span>麦克风</span></div>
+          <div class="input-row">
+            <input id="setMic" type="text" placeholder="系统默认" autocomplete="off" spellcheck="false">
+            <button class="btn btn-ghost" id="btnSaveMic" type="button">保存</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="client.js"></script>
+</body>
+</html>
